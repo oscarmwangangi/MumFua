@@ -1,38 +1,42 @@
 import 'package:latlong2/latlong.dart';
+import 'worker_service.dart';
 
 class MamFua {
-  final num id;
+  final String id;
   final String name;
-  final LatLng position;
-  final String price;
-  final double rating;
+  final String? profileUrl;
+  final String? bio;
+
+  // Identification
+  final String? idNumber;
+  final String? idFrontPath;
+  final String? idBackPath;
+
+  // Verification
+  final String verificationStatus;
+
+  // Availability
+  final bool isAvailable;
+
+  // Location
+  final String? area;
+  final LatLng? position;
+
+  // Services offered
+  final List<WorkerService> services;
 
   const MamFua({
     required this.id,
     required this.name,
-    required this.position,
-    this.price = "500",
-    this.rating = 0.0,
+    this.profileUrl,
+    this.bio,
+    this.idNumber,
+    this.idFrontPath,
+    this.idBackPath,
+    this.verificationStatus = 'pending',
+    this.isAvailable = true,
+    this.area,
+    this.position,
+    this.services = const [],
   });
 }
-//
-// const List<MamFua> kMamFuaList = [
-//   MamFua(
-//     name: "Mama Sarah",
-//     position: LatLng(-1.2910, 36.8225),
-//     rating: 4.8,
-//     price: "500",
-//   ),
-//   MamFua(
-//     name: "Mama Jane",
-//     position: LatLng(-1.2930, 36.8210),
-//     rating: 4.5,
-//     price: "600",
-//   ),
-//   MamFua(
-//     name: "Mama Mary",
-//     position: LatLng(-1.2925, 36.8230),
-//     rating: 4.2,
-//     price: "450",
-//   ),
-// ];
