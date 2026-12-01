@@ -1,5 +1,6 @@
 import 'package:latlong2/latlong.dart';
 import 'worker_service.dart';
+import'reviews.dart';
 
 class MamFua {
   final String id;
@@ -20,10 +21,11 @@ class MamFua {
 
   // Location
   final String? area;
-  final LatLng? position;
+  final LatLng position;
 
   // Services offered
   final List<WorkerService> services;
+  final List<Review>reviews;
 
   const MamFua({
     required this.id,
@@ -36,7 +38,19 @@ class MamFua {
     this.verificationStatus = 'pending',
     this.isAvailable = true,
     this.area,
-    this.position,
+    required this.position,
     this.services = const [],
+    this.reviews = const[],
   });
+
+  double get averageRating{
+    if (reviews.isEmpty) return 0.0;
+
+    final total = reviews.fold<int>(
+      0,
+          (sum, review) => sum + review.rating,
+    );
+
+    return total / reviews.length;
+  }
 }

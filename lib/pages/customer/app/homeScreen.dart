@@ -168,7 +168,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               separatorBuilder: (context, index) => kCardSeparator,
               itemBuilder: (context, index) {
                 final mfua = _mamfuaList[index];
-                return MamFuaCard(mamFua: mfua, distance: _distanceText(mfua));
+                return MamFuaCard(
+                worker: mfua,
+                distance: _distanceText(mfua),
+
+                );
               },
             ),
           ),

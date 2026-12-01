@@ -2,15 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:mam_fua/pages/customer/data/mamFua.dart';
 import 'package:mam_fua/core/constants.dart';
 import 'package:mam_fua/pages/customer/app/workerProfileScreen.dart';
+import 'package:mam_fua/pages/customer/data/mamFua.dart';
+
 
 class MamFuaCard extends StatelessWidget {
-  final MamFua mamFua;
+  final MamFua worker;
   final String distance;
 
-  const MamFuaCard({super.key, required this.mamFua, required this.distance});
+  const MamFuaCard({super.key, required this.worker, required this.distance});
 
   @override
   Widget build(BuildContext context) {
+
+    final prices = worker.services
+        .expand((service) => service.prices)
+        .toList();
+
+    final int? startingPrice = prices.isEmpty
+        ? null
+        : prices.map((price) => price.price).reduce(
+          (a, b) => a < b ? a : b,
+    );
+
+
     return Material(
       color: kBackgroundColor,
       borderRadius: kCardBorderRadius,
@@ -20,7 +34,7 @@ class MamFuaCard extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => WorkerprofileScreen(
-              worker:mamFua,
+              worker:worker,
             )),
           );
         },
@@ -48,7 +62,8 @@ class MamFuaCard extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(mamFua.name, style: kCardTitleTextStyle),
+                        Text(worker.name, style: kCardTitleTextStyle),
+
                         Text.rich(
                           TextSpan(
                             children: [
@@ -57,7 +72,7 @@ class MamFuaCard extends StatelessWidget {
                                 style: kPricePrefixTextStyle,
                               ),
                               TextSpan(
-                                text: mamFua.price,
+                                text: startingPrice?.toString() ?? "N/A",
                                 style: kPriceTextStyle,
                               ),
                             ],
@@ -74,7 +89,7 @@ class MamFuaCard extends StatelessWidget {
                           size: 18,
                         ),
                         kSizedBoxWidth4,
-                        Text(mamFua.rating.toString(), style: kRatingTextStyle),
+                        Text(worker.averageRating.toStringAsFixed(1), style: kRatingTextStyle),
                         kSizedBoxWidth12,
                         const Icon(
                           Icons.location_on_outlined,

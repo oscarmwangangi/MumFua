@@ -67,7 +67,7 @@ class _WorkerprofileState extends State<WorkerprofileScreen> {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          worker.rating.toString(),
+                          worker.averageRating.toStringAsFixed(1),
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -95,20 +95,56 @@ class _WorkerprofileState extends State<WorkerprofileScreen> {
                                 style: kCardTitleTextStyle,
                               ),
                               const SizedBox(height: 12),
-                              Text.rich(
-                                TextSpan(
-                                  children: [
-                                    const TextSpan(
-                                      text: "Starting from ",
+                              ...worker.services.map((service){
+                                return Padding(padding: EdgeInsets.only(bottom: 15),
+
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(service.serviceName,
                                       style: kPricePrefixTextStyle,
-                                    ),
-                                    TextSpan(
-                                      text: "KSh ${worker.price}",
-                                      style: kPriceTextStyle,
-                                    ),
-                                  ],
-                                ),
-                              ),
+                                      ),
+                                      ...service.prices.map((price){
+
+                                        return Padding(
+                                            padding: EdgeInsets.only(bottom: 16),
+                                          child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              price.optionName,
+                                              style: kPriceTextStyle,
+                                            ),
+                                            Text(
+                                              'KES ${price.price}',
+                                              style: kPriceTextStyle,
+                                            ),
+                                          ],
+                                        )
+
+                                        );
+                                      })
+                                    ],
+
+                                  ),
+
+
+                                );
+                              })
+                              // Text.rich(
+                              //   TextSpan(
+                              //     children: [
+                              //       const TextSpan(
+                              //         text: "Starting from ",
+                              //         style: kPricePrefixTextStyle,
+                              //       ),
+                              //       TextSpan(
+                              //         text: "KSh ${worker.price}",
+                              //         style: kPriceTextStyle,
+                              //       ),
+                              //     ],
+                              //   ),
+                              // ),
                             ],
                           ),
                         ),
