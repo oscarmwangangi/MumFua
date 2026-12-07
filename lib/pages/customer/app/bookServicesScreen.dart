@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:mam_fua/core/reusable/custom_app_bar.dart';
 class Bookservicesscreen extends StatelessWidget {
   
   static const String id = "book_services_screen";
@@ -8,8 +8,15 @@ class Bookservicesscreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Text("bookservicescreen"),
+      appBar: CustomAppBar(
+          title: "Book Service"
+      ),
+
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+
+        ],
       ),
     );
   }
