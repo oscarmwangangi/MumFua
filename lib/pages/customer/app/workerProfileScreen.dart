@@ -159,7 +159,8 @@ class _WorkerprofileState extends State<WorkerprofileScreen> {
                         onPressed: () {
                           Navigator.push(context,
                               MaterialPageRoute(
-                                builder: (context) => const Bookservicesscreen(),
+                                builder: (context) => Bookservicesscreen
+                                  (worker: worker,),
                               )
                                             );
                         }
