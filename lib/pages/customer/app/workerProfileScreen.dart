@@ -156,6 +156,7 @@ class _WorkerprofileState extends State<WorkerprofileScreen> {
 
                       width: double.infinity,
                       child: BookButton(
+                        text: "Book Now",
                         onPressed: () {
                           Navigator.push(context,
                               MaterialPageRoute(

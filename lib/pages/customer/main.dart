@@ -62,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 const SizedBox(height: 10),
                 BookButton(
+                  text: "Book Now",
                   onPressed: () {
                     Navigator.push(
                       context,

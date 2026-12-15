@@ -392,6 +392,8 @@ class _BookservicesscreenState extends State<Bookservicesscreen> {
             SizedBox(
               width: double.infinity,
               child: BookButton(
+                text: "Continue to Payment",
+
                 onPressed: _onBookPressed,
               ),
             ),
