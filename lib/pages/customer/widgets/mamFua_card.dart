@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mam_fua/pages/customer/data/mamFua.dart';
 import 'package:mam_fua/core/constants.dart';
-import 'package:mam_fua/pages/customer/app/workerProfileScreen.dart';
+import 'package:mam_fua/pages/customer/screen/workerProfileScreen.dart';
 import 'package:mam_fua/pages/customer/data/mamFua.dart';
 
 

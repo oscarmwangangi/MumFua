@@ -5,7 +5,7 @@ import 'package:mam_fua/core/reusable/custom_app_bar.dart';
 import 'package:mam_fua/pages/customer/data/mamFua.dart';
 import 'package:mam_fua/pages/customer/data/worker_service.dart';
 import 'package:mam_fua/pages/customer/data/worker_service_price.dart';
-import 'package:mam_fua/pages/customer/app/paymentScreen.dart';
+import 'package:mam_fua/pages/customer/screen/paymentScreen.dart';
 import 'package:mam_fua/pages/customer/data/booing.dart';
 class Bookservicesscreen extends StatefulWidget {
   final MamFua? worker;
@@ -134,6 +134,8 @@ class _BookservicesscreenState extends State<Bookservicesscreen> {
 
       serviceId: service.serviceId,
       optionName: price.optionName,
+
+      workerService: service.serviceName,
 
       scheduledAt: scheduledAt,
 

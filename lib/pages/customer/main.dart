@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/constants.dart';
-import 'app/homeScreen.dart';
+import '../worker/auth/registerScreen.dart';
+import 'screen/homeScreen.dart';
 import 'package:mam_fua/core/reusable/custom_app_bar.dart';
 import 'package:mam_fua/core/reusable/book_button.dart';
 
@@ -72,6 +73,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                   },
                 ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, RegisterScreen.id);
+                  },
+                  child: const Text("Don't have an account? Register"),
+                ),
                 const SizedBox(height: 10),
                 SecondaryButton(
                   text: "How it works",
@@ -83,6 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+
     );
   }
 }

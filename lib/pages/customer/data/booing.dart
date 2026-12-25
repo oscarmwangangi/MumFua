@@ -6,6 +6,7 @@ class BookingDraft {
 
   final int serviceId;
   final String optionName;
+  final String? workerService;
 
   final DateTime scheduledAt;
 
@@ -22,6 +23,7 @@ class BookingDraft {
     required this.workerServicePriceId,
     required this.serviceId,
     required this.optionName,
+    this.workerService,
     required this.scheduledAt,
     required this.addressText,
     this.latitude,

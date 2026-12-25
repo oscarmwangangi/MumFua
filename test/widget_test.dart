@@ -12,7 +12,7 @@ import 'package:mam_fua/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+    // Build our screen and trigger a frame.
     await tester.pumpWidget(const MumFua());
 
     // Verify that our counter starts at 0.
