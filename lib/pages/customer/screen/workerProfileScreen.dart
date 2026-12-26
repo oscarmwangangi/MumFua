@@ -52,7 +52,7 @@ class _WorkerprofileState extends State<WorkerprofileScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      worker.name,
+                      '${worker.firstName} ${worker.lastName}',
                       style: kHeaderTextStyle,
                       textAlign: TextAlign.center,
                     ),

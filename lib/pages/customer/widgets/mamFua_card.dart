@@ -62,7 +62,7 @@ class MamFuaCard extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(worker.name, style: kCardTitleTextStyle),
+                        Text('${worker.firstName} ${worker.lastName}', style: kCardTitleTextStyle),
 
                         Text.rich(
                           TextSpan(

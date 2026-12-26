@@ -4,7 +4,8 @@ import'reviews.dart';
 
 class MamFua {
   final String id;
-  final String name;
+  final String firstName;
+  final String lastName;
   final String? profileUrl;
   final String? bio;
 
@@ -29,7 +30,8 @@ class MamFua {
 
   const MamFua({
     required this.id,
-    required this.name,
+    required this.firstName,
+    required this.lastName,
     this.profileUrl,
     this.bio,
     this.idNumber,

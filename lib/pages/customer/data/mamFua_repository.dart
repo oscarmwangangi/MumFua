@@ -21,7 +21,8 @@ class FakeMamFuaRepository implements MamFuaRepository {
     return [
       MamFua(
         id: 'worker-001',
-        name: 'Mary Wanjiku',
+        firstName: 'Mary',
+        lastName: 'Wanjiku',
         profileUrl: 'https://example.com/mary.jpg',
         bio: 'Experienced cleaner and laundry specialist.',
         verificationStatus: 'verified',
@@ -131,7 +132,8 @@ class FakeMamFuaRepository implements MamFuaRepository {
 
       MamFua(
         id: 'worker-002',
-        name: 'Jane Njeri',
+        firstName: 'Jane',
+        lastName: 'Njeri',
         profileUrl: 'https://example.com/jane.jpg',
         bio: 'Professional laundry and ironing service provider.',
         verificationStatus: 'verified',

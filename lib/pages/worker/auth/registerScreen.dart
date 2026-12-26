@@ -1,5 +1,6 @@
-
 import 'package:flutter/material.dart';
+import 'package:mam_fua/pages/worker/auth/auth_helpers.dart';
+import 'package:mam_fua/pages/worker/auth/loginScreen.dart';
 import 'package:mam_fua/pages/worker/data/model/user.dart';
 import 'package:mam_fua/pages/worker/data/repository/auth_repository.dart';
 
@@ -28,26 +29,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
-  String _formatPhone(String phone) {
-    String value = phone.replaceAll(RegExp(r'\s+'), '');
-
-    if (value.startsWith('+')) {
-      value = value.substring(1);
-    }
-
-    if (value.startsWith('0')) {
-      value = '254${value.substring(1)}';
-    } else if (value.startsWith('7') || value.startsWith('1')) {
-      value = '254$value';
-    }
-
-    return value;
+  @override
+  void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _phoneController.dispose();
+    _emailController.dispose();
+    super.dispose();
   }
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
 
-    final phone = _formatPhone(_phoneController.text.trim());
+    final phone = AuthUtils.formatPhone(_phoneController.text.trim());
 
     setState(() {
       _isLoading = true;
@@ -68,37 +62,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (user == null) {
         setState(() {
           _errorMessage =
-          'This phone number is already registered. Please log in.';
+              'This phone number is already registered. Please log in.';
         });
         return;
       }
 
-      // Navigate according to the registered user's role.
-      switch (user.role) {
-        case UserRole.customer:
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            '/customer',
-                (route) => false,
-          );
-          break;
-
-        case UserRole.worker:
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            '/worker',
-                (route) => false,
-          );
-          break;
-
-        case UserRole.admin:
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            '/admin',
-                (route) => false,
-          );
-          break;
-      }
+      AuthUtils.navigateToUserDashboard(context, user.role);
     } catch (e) {
       if (!mounted) return;
 
@@ -135,7 +104,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 : Colors.white,
             border: Border.all(
               color: isSelected
-                  ? const Color(0xFF087443)
+                  ? kAuthPrimaryColor
                   : Colors.grey.shade300,
               width: isSelected ? 2 : 1,
             ),
@@ -147,7 +116,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 icon,
                 size: 30,
                 color: isSelected
-                    ? const Color(0xFF087443)
+                    ? kAuthPrimaryColor
                     : Colors.grey,
               ),
               const SizedBox(height: 10),
@@ -168,7 +137,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   padding: EdgeInsets.only(top: 8),
                   child: Icon(
                     Icons.check_circle,
-                    color: Color(0xFF087443),
+                    color: kAuthPrimaryColor,
                     size: 20,
                   ),
                 ),
@@ -179,43 +148,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  InputDecoration _inputDecoration({
-    required String hint,
-    required IconData icon,
-  }) {
-    return InputDecoration(
-      hintText: hint,
-      prefixIcon: Icon(icon),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.grey.shade300),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: Color(0xFF087443),
-          width: 2,
-        ),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _firstNameController.dispose();
-    _lastNameController.dispose();
-    _phoneController.dispose();
-    _emailController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFF087443);
-
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -223,6 +157,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         elevation: 0,
         foregroundColor: Colors.black,
         title: const Text('Create Account'),
+        automaticallyImplyLeading: false,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -233,25 +168,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Center(
-                  child: Column(
-                    children: [
-                      Icon(
-                        Icons.home_work_outlined,
-                        size: 55,
-                        color: primaryColor,
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        'Mam Fua',
-                        style: TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF064E36),
-                        ),
-                      ),
-                      Text('Clean Clothes. Happy Home.'),
-                    ],
-                  ),
+                  child: AuthBrandHeader(),
                 ),
 
                 const SizedBox(height: 35),
@@ -283,21 +200,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _firstNameController,
                   textCapitalization: TextCapitalization.words,
-                  decoration: _inputDecoration(
+                  decoration: authInputDecoration(
                     hint: 'Enter your first name',
                     icon: Icons.person_outline,
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter fist name';
+                      return 'Please enter first name';
                     }
                     return null;
                   },
                 ),
+                const SizedBox(height: 12),
                 TextFormField(
                   controller: _lastNameController,
                   textCapitalization: TextCapitalization.words,
-                  decoration: _inputDecoration(
+                  decoration: authInputDecoration(
                     hint: 'Enter your last name',
                     icon: Icons.person_outline,
                   ),
@@ -321,24 +239,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
-                  decoration: _inputDecoration(
+                  decoration: authInputDecoration(
                     hint: '07XX XXX XXX',
                     icon: Icons.phone_outlined,
                   ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your phone number';
-                    }
-
-                    final phone = _formatPhone(value.trim());
-
-                    if (phone.length != 12 ||
-                        !phone.startsWith('254')) {
-                      return 'Enter a valid Kenyan phone number';
-                    }
-
-                    return null;
-                  },
+                  validator: AuthUtils.validatePhone,
                 ),
 
                 const SizedBox(height: 20),
@@ -353,19 +258,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: _inputDecoration(
+                  decoration: authInputDecoration(
                     hint: 'example@email.com',
                     icon: Icons.email_outlined,
                   ),
                   validator: (value) {
                     if (value == null ||
-                        value.trim().isEmpty &&
-                        !RegExp(
-                          r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                        ).hasMatch(value.trim())) {
+                        (value.trim().isNotEmpty &&
+                            !RegExp(
+                              r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                            ).hasMatch(value.trim()))) {
                       return 'Enter a valid email address';
                     }
-
                     return null;
                   },
                 ),
@@ -412,27 +316,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 const SizedBox(height: 30),
 
-                SizedBox(
-                  width: double.infinity,
-                  height: 55,
-                  child: ElevatedButton(
-                    onPressed: _isLoading ? null : _register,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryColor,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    child: _isLoading
-                        ? const CircularProgressIndicator(
-                      color: Colors.white,
-                    )
-                        : const Text(
-                      'Create Account',
-                      style: TextStyle(fontSize: 17),
-                    ),
-                  ),
+                AuthPrimaryButton(
+                  text: 'Create Account',
+                  onPressed: _register,
+                  isLoading: _isLoading,
                 ),
 
                 const SizedBox(height: 20),
@@ -442,12 +329,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     onPressed: () {
                       Navigator.pushReplacementNamed(
                         context,
-                        '/login',
+                        LoginScreen.id,
                       );
                     },
                     child: const Text(
                       'Already have an account? Login',
-                      style: TextStyle(color: primaryColor),
+                      style: TextStyle(color: kAuthPrimaryColor),
                     ),
                   ),
                 ),

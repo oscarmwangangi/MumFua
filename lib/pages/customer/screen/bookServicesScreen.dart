@@ -151,7 +151,7 @@ class _BookservicesscreenState extends State<Bookservicesscreen> {
     // ScaffoldMessenger.of(context).showSnackBar(
     //   SnackBar(
     //     content: Text(
-    //       'Booking confirmed with ${_worker?.name} for KES ${_selectedPrice!.price}!$noteInfo',
+    //       'Booking confirmed with ${_worker?.firstName} ${_worker?.lastName} for KES ${_selectedPrice!.price}!$noteInfo',
     //     ),
     //   ),
     // );

@@ -49,7 +49,7 @@ class MamfuaMap extends StatelessWidget {
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(mfua.name),
+                        content: Text('${mfua.firstName} ${mfua.lastName}'),
                         duration: kSnackBarDuration,
                       ),
                     );
