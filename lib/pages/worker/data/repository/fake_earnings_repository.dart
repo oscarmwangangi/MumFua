@@ -33,6 +33,30 @@ class FakeEarningsRepository implements EarningsRepository {
   }
 
   @override
+  Future<int> todaysEarning(String workerId) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    final now = DateTime.now();
+
+    final todayTxs = _transactions.where((t) {
+      final isSameDay = t.createdAt.year == now.year &&
+          t.createdAt.month == now.month &&
+          t.createdAt.day == now.day;
+
+      return t.workerId == workerId &&
+          t.type == TransactionType.earning &&
+          t.status == TransactionStatus.completed &&
+          isSameDay;
+    });
+
+    int totalToday = 0;
+    for (var tx in todayTxs) {
+      totalToday += tx.amount;
+    }
+
+    return totalToday;
+  }
+
+  @override
   Future<bool> requestWithdrawal({
     required String workerId,
     required int amount,

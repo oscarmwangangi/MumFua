@@ -19,7 +19,7 @@ final List<WalletTransaction> fakeWalletTransactions = [
     amount: 700,
     status: TransactionStatus.completed,
     description: 'Clothes Washing (Large Basket)',
-    createdAt: DateTime.now().subtract(const Duration(days: 1)),
+    createdAt: DateTime.now().subtract(const Duration(hours: 1)),
   ),
   WalletTransaction(
     id: 'tx-003',

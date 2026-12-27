@@ -7,6 +7,7 @@ abstract class EarningsRepository {
   /// Calculate total earnings balance
   Future<int> getBalance(String workerId);
 
+  Future<int>todaysEarning(String workerId);
   /// Request a withdrawal
   Future<bool> requestWithdrawal({
     required String workerId,

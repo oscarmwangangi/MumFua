@@ -29,6 +29,7 @@ class DashboardScreen extends StatelessWidget {
     }
 
     final getBalance = repository?.getBalance(currentUser.id);
+    final todaysEarning = repository?.todaysEarning(currentUser.id);
 
     return Scaffold(
       appBar: AppBar(
@@ -62,6 +63,27 @@ class DashboardScreen extends StatelessWidget {
                     final balance = snapshot.data ?? 0;
                     return Text(
                       'Earnings Balance: KSh $balance',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    );
+                  },
+                ),
+              const SizedBox(height: 12),
+              if (todaysEarning != null)
+                FutureBuilder<int>(
+                  future: todaysEarning,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const CircularProgressIndicator();
+                    }
+                    if (snapshot.hasError) {
+                      return const Text("Error loading today's earnings");
+                    }
+                    final earning = snapshot.data ?? 0;
+                    return Text(
+                      "Today's Earnings: KSh $earning",
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
