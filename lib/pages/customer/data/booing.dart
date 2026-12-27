@@ -1,3 +1,11 @@
+enum BookingStatus {
+  pending,
+  accepted,
+  inProgress,
+  completed,
+  declined,
+  cancelled,
+}
 
 class BookingDraft {
   final String workerId;
@@ -30,5 +38,52 @@ class BookingDraft {
     this.longitude,
     this.notes,
     required this.price,
+  });
+}
+
+/// Full model representing a record in the SQL 'bookings' table
+class Booking {
+  final String id;
+  final String customerId;
+  final String workerId;
+  final int serviceId;
+  final String? basketSize;
+
+  final DateTime scheduledAt;
+  final String addressText;
+  final double? latitude;
+  final double? longitude;
+  final String? notes;
+
+  final int price;
+  final int commissionAmount;
+  final int workerEarning;
+
+  final BookingStatus status;
+  final String? cancelReason;
+
+  final DateTime createdAt;
+  final DateTime? acceptedAt;
+  final DateTime? completedAt;
+
+  const Booking({
+    required this.id,
+    required this.customerId,
+    required this.workerId,
+    required this.serviceId,
+    this.basketSize,
+    required this.scheduledAt,
+    required this.addressText,
+    this.latitude,
+    this.longitude,
+    this.notes,
+    required this.price,
+    this.commissionAmount = 0,
+    this.workerEarning = 0,
+    this.status = BookingStatus.pending,
+    this.cancelReason,
+    required this.createdAt,
+    this.acceptedAt,
+    this.completedAt,
   });
 }
