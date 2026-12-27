@@ -6,7 +6,7 @@ import 'package:mam_fua/pages/customer/data/mamFua.dart';
 import 'package:mam_fua/pages/customer/data/worker_service.dart';
 import 'package:mam_fua/pages/customer/data/worker_service_price.dart';
 import 'package:mam_fua/pages/customer/screen/paymentScreen.dart';
-import 'package:mam_fua/pages/customer/data/booing.dart';
+import 'package:mam_fua/pages/customer/data/booking.dart';
 class Bookservicesscreen extends StatefulWidget {
   final MamFua? worker;
   final String? addressText;

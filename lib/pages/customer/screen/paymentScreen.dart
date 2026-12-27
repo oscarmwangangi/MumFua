@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mam_fua/core/constants.dart';
 import 'package:mam_fua/core/reusable/book_button.dart';
 import 'package:mam_fua/core/reusable/custom_app_bar.dart';
-import 'package:mam_fua/pages/customer/data/booing.dart';
+import 'package:mam_fua/pages/customer/data/booking.dart';
 
 class PaymentScreen extends StatefulWidget {
   final BookingDraft booking;

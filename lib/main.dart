@@ -6,6 +6,7 @@ import 'package:mam_fua/pages/customer/screen/bookServicesScreen.dart';
 import 'package:mam_fua/pages/worker/auth/loginScreen.dart';
 import 'package:mam_fua/pages/worker/auth/registerScreen.dart';
 import 'package:mam_fua/pages/worker/data/repository/fake_auth_repository.dart';
+import 'package:mam_fua/pages/worker/data/repository/fake_booking_repository.dart';
 import 'package:mam_fua/pages/worker/data/repository/fake_earnings_repository.dart';
 import 'package:mam_fua/pages/worker/screen/dashboardScreen.dart';
 
@@ -14,6 +15,7 @@ void main() {
 }
 final authRepository = FakeAuthRepository();
 final earningsRepository = FakeEarningsRepository();
+final bookingRepository = FakeBookingRepository();
 
 class MumFua extends StatelessWidget {
   const MumFua({super.key});
@@ -32,6 +34,7 @@ class MumFua extends StatelessWidget {
         DashboardScreen.id:(context)=> DashboardScreen(
           authRepository: authRepository,
           repository: earningsRepository,
+          bookingRepository: bookingRepository,
         ),
 
         RegisterScreen.id: (context) => RegisterScreen(
