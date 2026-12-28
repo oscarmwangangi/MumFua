@@ -13,6 +13,7 @@ import 'package:mam_fua/pages/worker/screen/dashboardScreen.dart';
 void main() {
   runApp(const MumFua());
 }
+
 final authRepository = FakeAuthRepository();
 final earningsRepository = FakeEarningsRepository();
 final bookingRepository = FakeBookingRepository();
@@ -30,20 +31,18 @@ class MumFua extends StatelessWidget {
         HomeScreen.id: (context) => const HomeScreen(),
         CustomerHomeScreen.id: (context) => const CustomerHomeScreen(),
         WorkerprofileScreen.id: (context) => const WorkerprofileScreen(),
-        Bookservicesscreen.id:(context) => const Bookservicesscreen(),
-        DashboardScreen.id:(context)=> DashboardScreen(
+        Bookservicesscreen.id: (context) => const Bookservicesscreen(),
+        DashboardScreen.id: (context) => DashboardScreen(
           authRepository: authRepository,
           repository: earningsRepository,
           bookingRepository: bookingRepository,
         ),
-
         RegisterScreen.id: (context) => RegisterScreen(
           authRepository: authRepository,
         ),
-
-        LoginScreen.id:(context) => LoginScreen(
+        LoginScreen.id: (context) => LoginScreen(
           authRepository: authRepository,
-        )
+        ),
       },
     );
   }
