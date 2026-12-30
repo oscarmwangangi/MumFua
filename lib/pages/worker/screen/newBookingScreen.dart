@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:mam_fua/core/constants.dart';
 import 'package:mam_fua/pages/customer/data/booking.dart';
 
-class Newbookingscreen extends StatelessWidget {
+class NewBookingScreen extends StatelessWidget {
   static const String id = "new_booking_screen";
   final Booking? booking;
 
-  const Newbookingscreen({
+  const NewBookingScreen({
     super.key,
     this.booking,
   });
@@ -20,13 +21,32 @@ class Newbookingscreen extends StatelessWidget {
         title: const Text("Booking Details"),
       ),
       body: SafeArea(
-        child: Center(
-          child: currentBooking == null
-              ? const Text("No booking selected")
-              : Text(
-                  currentBooking.basketSize ?? "Booking Details",
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        child: Column(
+          children: [
+            Padding(padding: EdgeInsets.all(0)),
+             Text(
+                "${booking?.serviceName ?? "null"}\n"
+                    " ${booking?.scheduledAt} \n"
+                    "${booking?.price} \n"
+                    "${booking?.addressText}"
+            ),
+             // const sizedBox()
+            ElevatedButton(
+                onPressed: (){},
+                child: Text(
+                  "ACCEPT"
                 ),
+
+            ),
+            ElevatedButton(
+                onPressed: (){},
+                child: Text(
+                  "Decline"
+                ))
+          ],
+
+
+
         ),
       ),
     );

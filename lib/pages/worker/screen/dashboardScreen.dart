@@ -1,31 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:mam_fua/pages/customer/data/booking.dart';
+import 'package:mam_fua/pages/customer/data/mamFua_repository.dart';
 import 'package:mam_fua/pages/worker/data/repository/auth_repository.dart';
 import 'package:mam_fua/pages/worker/data/repository/booking_repository.dart';
 import 'package:mam_fua/pages/worker/data/repository/earnings_repository.dart';
+import 'package:mam_fua/pages/worker/screen/newBookingScreen.dart';
 
 class DashboardScreen extends StatelessWidget {
   static const String id = 'dashboard_screen';
   final AuthRepository? authRepository;
   final EarningsRepository? repository;
   final BookingRepository? bookingRepository;
+  final MamFuaRepository? mamFuaRepository;
 
   const DashboardScreen({
     super.key,
     this.authRepository,
     this.repository,
     this.bookingRepository,
+    this.mamFuaRepository,
   });
-
-  String _getServiceName(int serviceId) {
-    return switch (serviceId) {
-      1 => 'Clothes Washing',
-      2 => 'House Cleaning',
-      3 => 'Utensils Washing',
-      4 => 'Ironing',
-      _ => 'Service #$serviceId',
-    };
-  }
 
   String _formatDateTime(DateTime dt) {
     final hourStr = dt.hour.toString().padLeft(2, '0');
@@ -64,7 +58,19 @@ class DashboardScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Image.network(
+                currentUser.avatarUrl ?? '',
+                width: 100,
+                height: 100,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(Icons.person, size: 50);
+                },
+
+              ),
               Text(
+
+
                 'Hello, ${currentUser.firstName} ${currentUser.lastName}\n'
                 "You're doing great today!",
                 style: const TextStyle(
@@ -168,6 +174,7 @@ class DashboardScreen extends StatelessWidget {
                       return const Text("Error loading upcoming jobs");
                     }
                     final jobs = snapshot.data ?? [];
+
                     if (jobs.isEmpty) {
                       return const Text(
                         "Upcoming Jobs: None",
@@ -189,81 +196,93 @@ class DashboardScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 10),
                         ...jobs.map((job) {
-                          final serviceName = _getServiceName(job.serviceId);
+                          final serviceName = job.serviceName ?? 'Service';
                           final title = (job.basketSize != null && job.basketSize!.isNotEmpty)
                               ? "$serviceName (${job.basketSize})"
                               : serviceName;
-                          return Card(
-                            margin: const EdgeInsets.only(bottom: 10),
-                            elevation: 2,
-                            child: Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        title,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 16,
-                                        ),
-                                      ),
-                                      Text(
-                                        "KSh ${job.price}",
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 15,
-                                          color: Color(0xFF087443),
-                                        ),
-                                      ),
-                                    ],
+                          return InkWell(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => NewBookingScreen(
+                                    booking: job,
                                   ),
-                                  const SizedBox(height: 6),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.location_on_outlined, size: 16, color: Colors.grey),
-                                      const SizedBox(width: 4),
-                                      Expanded(
-                                        child: Text(
-                                          job.addressText,
-                                          style: const TextStyle(color: Colors.black87),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.access_time, size: 16, color: Colors.grey),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        _formatDateTime(job.scheduledAt),
-                                        style: const TextStyle(color: Colors.black87),
-                                      ),
-                                    ],
-                                  ),
-                                  if (job.notes != null && job.notes!.isNotEmpty) ...[
-                                    const SizedBox(height: 4),
+                                ),
+                              );
+                            },
+                            child: Card(
+                              margin: const EdgeInsets.only(bottom: 10),
+                              elevation: 2,
+                              child: Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
                                     Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Icon(Icons.note_outlined, size: 16, color: Colors.grey),
-                                        const SizedBox(width: 4),
-                                        Expanded(
-                                          child: Text(
-                                            "Note: ${job.notes}",
-                                            style: const TextStyle(
-                                              color: Colors.black54,
-                                              fontStyle: FontStyle.italic,
-                                            ),
+                                        Text(
+                                          title,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        Text(
+                                          "KSh ${job.price}",
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 15,
+                                            color: Color(0xFF087443),
                                           ),
                                         ),
                                       ],
                                     ),
+                                    const SizedBox(height: 6),
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.location_on_outlined, size: 16, color: Colors.grey),
+                                        const SizedBox(width: 4),
+                                        Expanded(
+                                          child: Text(
+                                            job.addressText,
+                                            style: const TextStyle(color: Colors.black87),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Row(
+                                      children: [
+                                        const Icon(Icons.access_time, size: 16, color: Colors.grey),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          _formatDateTime(job.scheduledAt),
+                                          style: const TextStyle(color: Colors.black87),
+                                        ),
+                                      ],
+                                    ),
+                                    if (job.notes != null && job.notes!.isNotEmpty) ...[
+                                      const SizedBox(height: 4),
+                                      Row(
+                                        children: [
+                                          const Icon(Icons.note_outlined, size: 16, color: Colors.grey),
+                                          const SizedBox(width: 4),
+                                          Expanded(
+                                            child: Text(
+                                              "Note: ${job.notes}",
+                                              style: const TextStyle(
+                                                color: Colors.black54,
+                                                fontStyle: FontStyle.italic,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ],
-                                ],
+                                ),
                               ),
                             ),
                           );

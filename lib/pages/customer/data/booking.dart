@@ -48,6 +48,7 @@ class Booking {
   final String workerId;
   final String? workerServicePriceId;
   final int serviceId;
+  final String? serviceName;
   final String? basketSize;
 
   final DateTime scheduledAt;
@@ -73,6 +74,7 @@ class Booking {
     required this.workerId,
     this.workerServicePriceId,
     required this.serviceId,
+    this.serviceName,
     this.basketSize,
     required this.scheduledAt,
     required this.addressText,
