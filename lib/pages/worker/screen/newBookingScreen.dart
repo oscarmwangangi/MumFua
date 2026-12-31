@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mam_fua/core/constants.dart';
 import 'package:mam_fua/pages/customer/data/booking.dart';
+import 'package:mam_fua/pages/worker/screen/jobInProgressScreen.dart';
 
 class NewBookingScreen extends StatelessWidget {
   static const String id = "new_booking_screen";
@@ -28,18 +28,28 @@ class NewBookingScreen extends StatelessWidget {
                 "${booking?.serviceName ?? "null"}\n"
                     " ${booking?.scheduledAt} \n"
                     "${booking?.price} \n"
-                    "${booking?.addressText}"
+                    "${booking?.addressText} \n"
+                    "${booking?.latitude}"
             ),
              // const sizedBox()
             ElevatedButton(
-                onPressed: (){},
-                child: Text(
+                onPressed: (){
+                  Navigator.push(
+                      context, MaterialPageRoute(
+                      builder: (context)
+                          => JobInProgressScreen(
+                            booking: currentBooking,
+                          )
+                  ));
+                },
+                child: const Text(
                   "ACCEPT"
                 ),
-
             ),
             ElevatedButton(
-                onPressed: (){},
+                onPressed: (){
+                  Navigator.pop(context);
+                },
                 child: Text(
                   "Decline"
                 ))

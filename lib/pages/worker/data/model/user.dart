@@ -13,6 +13,7 @@ class User {
   final String? avatarUrl;
   final UserRole role;
   final bool isActive;
+  final String? area;
 
   const User({
     required this.id,
@@ -23,5 +24,13 @@ class User {
     this.avatarUrl,
     required this.role,
     this.isActive = true,
+    this.area,
   });
+
+  String get fullName => '$firstName $lastName';
+
+  String get shortName {
+    if (lastName.isEmpty) return firstName;
+    return '$firstName ${lastName[0]}.';
+  }
 }
